@@ -18,3 +18,8 @@ dependencies = [
 [tool.uv.sources]
 raenimgl = { git = "https://github.com/CodingVillainKor/raenimgl.git" }
 manimgl = { git = "https://github.com/CodingVillainKor/manimgl" }
+
+[dependency-groups]
+dev = [
+    "black>=26.10.1",
+]
