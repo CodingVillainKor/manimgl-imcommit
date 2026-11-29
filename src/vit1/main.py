@@ -688,3 +688,35 @@ class vit1(InteractiveScene, Scene2D):
             fvbox, UP, buff=0.2
         ).set_x(cls_token.get_x())
         self.playw(Transformr(cls_token.copy(), output_token), self.cf.animate.reorient(-90, 38, 90, (-1.63, 0.46, -1.30), 7.83))
+
+class forTN(InteractiveScene, Scene2D):
+    def construct(self):
+
+        ## image patches
+        from PIL import Image
+
+        size, p = 56, 8
+        n = size // p
+        arr = np.array(Image.open("ggilggil.png").convert("RGB"))
+        h, w = arr.shape[:2]
+        s = min(h, w)
+        arr = arr[(h - s) // 2 : (h + s) // 2, (w - s) // 2 : (w + s) // 2]
+        arr = np.array(Image.fromarray(arr).resize((size, size)))
+        patches = arr.reshape(n, p, n, p, 3).swapaxes(1, 2)
+
+        img = VGroup()
+        for i in range(n):
+            for j in range(n):
+                patch = VGroup(
+                    *[
+                        Pixel(0.1, fill_color=rgb_to_color(c / 255))
+                        for c in patches[i, j].reshape(-1, 3)
+                    ]
+                ).arrange_in_grid(p, p, buff=0)
+                img.add(patch)
+        img.arrange_in_grid(n, n, buff=0.4).scale(0.5)
+
+        self.embed()
+        ## image on the left, right side left empty
+        img.to_edge(LEFT, buff=3)
+        self.add(img)
